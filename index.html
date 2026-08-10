@@ -11,287 +11,183 @@
 </head>
 <body>
 
-  <!-- ============ PRELOADER ============ -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-mark">CY</div>
-  </div>
-
-  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="preloader" id="preloader"><div class="preloader-mark">CY</div></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <div class="cursor-dot" id="cursorDot"></div>
 
-  <!-- ============ ICON SPRITE ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7-9-7Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></symbol>
       <symbol id="icon-code" viewBox="0 0 24 24"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.5A2 2 0 0 0 9.3 17H18a2 2 0 0 0 2-1.6L21.5 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9.5" cy="20.5" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20.5" r="1.3" fill="currentColor"/></symbol>
       <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-8 5-10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M9 17l-3 4M15 17l3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
       <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="m4 6 8 7 8-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/></symbol>
       <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.4 1-2.5 2.5-2.5S16 11.1 16 12.5V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
       <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.8-4.6 6.6-.9L12 2.5Z" fill="currentColor"/></symbol>
-      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-8 5-10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M9 17l-3 4M15 17l3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
     </defs>
   </svg>
 
-  <!-- ============ NAVBAR ============ -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">CY<span>.studio</span></a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#process" class="nav-link">Process</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#testimonials" class="nav-link">Reviews</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-      <a href="#contact" class="btn btn-primary nav-cta">Start a Project</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" onclick="toggleMenu()">
-        <svg width="22" height="22"><use href="#icon-menu" id="navToggleIcon"></use></svg>
-      </button>
-    </div>
-    <div class="nav-progress" id="navProgress"></div>
-  </header>
+  <div class="layout">
+    <!-- ============ SIDE PANEL ============ -->
+    <aside class="side-panel">
+      <a href="#top" class="mark">CY<span>.studio</span></a>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home" data-accent="amber">
-      <div class="hero-mesh"></div>
-      <div class="hero-grid"></div>
-      <div class="container hero-inner">
-        <div class="badge reveal-up">
-          <span class="badge-dot"></span> Currently booking new projects — Aug 2026
-        </div>
-        <h1 class="hero-title reveal-up" id="scrambleTitle" data-text="Websites that make your business look inevitable.">Websites that make your business look inevitable.</h1>
-        <p class="hero-role reveal-up">
-          I'm Chandresh — <span class="typed-role" id="typedRole"></span><span class="typed-cursor">|</span>
-        </p>
-        <p class="hero-sub reveal-up">
-          I design, build and ship full-stack websites for founders and businesses who want to look bigger,
-          convert better, and stop losing customers to a slow, ugly site.
-        </p>
-        <div class="hero-ctas reveal-up">
-          <a href="#contact" class="btn btn-primary btn-lg btn-magnetic">
-            <svg width="18" height="18"><use href="#icon-chat"></use></svg> Talk on WhatsApp
-          </a>
-          <a href="#work" class="btn btn-ghost btn-lg btn-magnetic">See the work <svg width="16" height="16"><use href="#icon-arrow"></use></svg></a>
-        </div>
-        <div class="hero-stats reveal-up">
-          <div class="hero-stat"><span class="stat-number" data-count="30">0</span><span class="stat-plus">+</span><small>Projects shipped</small></div>
-          <div class="hero-stat"><span class="stat-number" data-count="3">0</span><small>Years building</small></div>
-          <div class="hero-stat"><span class="stat-number" data-count="100">0</span><span class="stat-plus">%</span><small>Client-owned code</small></div>
-        </div>
-      </div>
-    </section>
+      <div class="side-mid">
+        <h1 class="side-name">Chandresh<br/>Yadav</h1>
+        <p class="side-role"><span id="typedRole"></span><span class="typed-cursor">|</span></p>
+        <p class="side-pitch">I design and build full-stack websites for businesses who want to
+          look bigger, convert better, and stop losing customers to a slow, ugly site.</p>
 
-    <!-- ============ MARQUEE TICKER ============ -->
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>Designed to convert</span><span>•</span><span>Built to scale</span><span>•</span>
-        <span>Launched in weeks</span><span>•</span><span>SEO-ready</span><span>•</span>
-        <span>Mobile-first</span><span>•</span><span>Automation included</span><span>•</span>
-        <span>Designed to convert</span><span>•</span><span>Built to scale</span><span>•</span>
-        <span>Launched in weeks</span><span>•</span><span>SEO-ready</span><span>•</span>
-        <span>Mobile-first</span><span>•</span><span>Automation included</span><span>•</span>
+        <nav class="side-nav" id="sideNav">
+          <span class="side-nav-indicator" id="navIndicator"></span>
+          <a href="#services" class="side-nav-link" data-target="services">Services</a>
+          <a href="#process" class="side-nav-link" data-target="process">Process</a>
+          <a href="#work" class="side-nav-link" data-target="work">Work</a>
+          <a href="#testimonials" class="side-nav-link" data-target="testimonials">Reviews</a>
+          <a href="#contact" class="side-nav-link" data-target="contact">Contact</a>
+        </nav>
       </div>
-    </div>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section" id="services" data-accent="coral">
-      <div class="container">
-        <p class="eyebrow reveal-up">What I do</p>
-        <h2 class="section-title reveal-up">One person, full-stack. No agency overhead.</h2>
-        <div class="services-grid">
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-palette"></use></svg></div>
-            <h3>Website Design</h3>
-            <p>Custom, on-brand design — not a template with your logo pasted on it.</p>
-          </div>
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-code"></use></svg></div>
-            <h3>Full-Stack Development</h3>
-            <p>Frontend, backend, database — one person who owns the whole build.</p>
-          </div>
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-cart"></use></svg></div>
-            <h3>E-Commerce Stores</h3>
-            <p>Product catalogs, checkout, payments — built to actually sell.</p>
-          </div>
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-zap"></use></svg></div>
-            <h3>Automation & AI</h3>
-            <p>Content pipelines, chat workflows, integrations that remove manual work.</p>
-          </div>
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-rocket"></use></svg></div>
-            <h3>Performance & SEO</h3>
-            <p>Fast load times, clean markup, real search visibility — not just a pretty Lighthouse score.</p>
-          </div>
-          <div class="service-card reveal-up tilt-card">
-            <div class="service-icon"><svg width="24" height="24"><use href="#icon-shield"></use></svg></div>
-            <h3>Maintenance & Support</h3>
-            <p>Bugs fixed, features added, uptime watched — after launch, not just before.</p>
+      <div class="side-bottom">
+        <a href="#" id="waDirectLink" target="_blank" rel="noopener" class="btn btn-primary btn-magnetic full-width">
+          <svg width="17" height="17"><use href="#icon-chat"></use></svg> Chat on WhatsApp
+        </a>
+        <div class="side-social">
+          <!-- EDIT: add real GitHub/LinkedIn profile links -->
+          <a href="#" aria-label="GitHub"><svg width="17" height="17"><use href="#icon-github"></use></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="17" height="17"><use href="#icon-linkedin"></use></svg></a>
+          <a href="mailto:cy8303581@gmail.com" aria-label="Email"><svg width="17" height="17"><use href="#icon-mail"></use></svg></a>
+        </div>
+        <p class="side-copy">&copy; <span id="year"></span> Chandresh Yadav</p>
+      </div>
+    </aside>
+
+    <!-- ============ BENTO GRID ============ -->
+    <main class="bento" id="top">
+
+      <section class="card span-4 intro-card reveal-up" data-accent="amber">
+        <p class="badge"><span class="badge-dot"></span> Available for new projects — Aug 2026</p>
+        <h2 class="scramble" id="scrambleTitle" data-text="Websites that make your business look inevitable.">Websites that make your business look inevitable.</h2>
+      </section>
+
+      <section class="card span-2 stats-card reveal-up" data-accent="coral">
+        <h3 class="card-label">Track record</h3>
+        <div class="stat-row"><span class="stat-number" data-count="30">0</span><span class="stat-plus">+</span><small>Projects shipped</small></div>
+        <div class="stat-row"><span class="stat-number" data-count="3">0</span><small>Years building</small></div>
+        <div class="stat-row"><span class="stat-number" data-count="100">0</span><span class="stat-plus">%</span><small>Client-owned code</small></div>
+      </section>
+
+      <section class="card span-2 approach-card reveal-up" data-accent="violet">
+        <h3 class="card-label">Why one person, not an agency</h3>
+        <p>No handoffs, no account managers, no retainer games — you talk directly to the person actually writing the code.</p>
+      </section>
+
+      <section class="card span-4 services-card reveal-up" id="services" data-accent="mint">
+        <h3 class="card-label">What I do <span class="scroll-hint">← drag to scroll →</span></h3>
+        <div class="service-scroll">
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-palette"></use></svg><h4>Website Design</h4><p>Custom, on-brand design — not a template with your logo pasted on it.</p></div>
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-code"></use></svg><h4>Full-Stack Dev</h4><p>Frontend, backend, database — one person who owns the whole build.</p></div>
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-cart"></use></svg><h4>E-Commerce</h4><p>Product catalogs, checkout, payments — built to actually sell.</p></div>
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-zap"></use></svg><h4>Automation & AI</h4><p>Content pipelines, chat workflows, integrations that remove manual work.</p></div>
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-rocket"></use></svg><h4>Performance & SEO</h4><p>Fast load times, clean markup, real search visibility.</p></div>
+          <div class="service-tile"><svg width="20" height="20"><use href="#icon-shield"></use></svg><h4>Maintenance</h4><p>Bugs fixed, features added, uptime watched — after launch too.</p></div>
+        </div>
+      </section>
+
+      <section class="card span-2 process-card reveal-up" id="process" data-accent="amber">
+        <h3 class="card-label">How a project runs</h3>
+        <div class="stepper">
+          <div class="step"><span class="step-num">01</span><div><h4>Discovery</h4><p>What your business needs the site to actually do.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div><h4>Design</h4><p>You see it before any production code is written.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div><h4>Build</h4><p>Full-stack development with progress updates.</p></div></div>
+          <div class="step"><span class="step-num">04</span><div><h4>Launch</h4><p>Domain, hosting, deployment — properly handled.</p></div></div>
+          <div class="step"><span class="step-num">05</span><div><h4>Grow</h4><p>Support and new features as the business grows.</p></div></div>
+        </div>
+      </section>
+
+      <section class="card span-2 testimonials-card reveal-up" id="testimonials" data-accent="coral">
+        <h3 class="card-label">Client feedback</h3>
+        <div class="v-marquee">
+          <div class="v-marquee-track">
+            <!-- EDIT: replace all with real client reviews once available -->
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and it looked exactly like what we asked for."</p><span>— Client, placeholder</span></div>
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end, didn't need three different freelancers."</p><span>— Client, placeholder</span></div>
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Still gets things fixed within the day, months after launch."</p><span>— Client, placeholder</span></div>
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and it looked exactly like what we asked for."</p><span>— Client, placeholder</span></div>
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end, didn't need three different freelancers."</p><span>— Client, placeholder</span></div>
+            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Still gets things fixed within the day, months after launch."</p><span>— Client, placeholder</span></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ PROCESS ============ -->
-    <section class="section section-alt" id="process" data-accent="violet">
-      <div class="container">
-        <p class="eyebrow reveal-up">How it works</p>
-        <h2 class="section-title reveal-up">From a WhatsApp message to a live site.</h2>
-        <div class="timeline">
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node">01</div>
-            <div class="timeline-body"><h3>Discovery</h3><p>We talk about your business, your customers, and what the site actually needs to do.</p></div>
-          </div>
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node">02</div>
-            <div class="timeline-body"><h3>Design</h3><p>You get a real look at the site before a single line of production code is written.</p></div>
-          </div>
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node">03</div>
-            <div class="timeline-body"><h3>Build</h3><p>Full-stack development — frontend, backend, integrations — with progress updates as we go.</p></div>
-          </div>
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node">04</div>
-            <div class="timeline-body"><h3>Launch</h3><p>Domain, hosting, deployment handled — your site goes live properly, not "sort of working".</p></div>
-          </div>
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node">05</div>
-            <div class="timeline-body"><h3>Grow</h3><p>Ongoing support, new features and fixes as your business grows past the first version.</p></div>
-          </div>
+      <a href="https://aniplay.in" target="_blank" rel="noopener" class="card span-4 work-feature reveal-up tilt-card" id="work" data-accent="violet">
+        <div class="work-top">
+          <span class="badge badge-live"><span class="badge-dot"></span> Live</span>
+          <span class="work-tag">Full-Stack + Automation</span>
         </div>
-      </div>
-    </section>
+        <h3>Aniplay</h3>
+        <p>End-to-end platform with an automated content pipeline — story production, AI-assisted
+          chapter generation, and a custom publishing workflow running in production.</p>
+        <span class="work-link">Visit aniplay.in <svg width="15" height="15"><use href="#icon-arrow"></use></svg></span>
+      </a>
 
-    <!-- ============ WORK ============ -->
-    <section class="section" id="work" data-accent="amber">
-      <div class="container">
-        <p class="eyebrow reveal-up">Selected work</p>
-        <h2 class="section-title reveal-up">Real projects, live in production.</h2>
-        <div class="work-grid">
-          <a href="https://aniplay.in" target="_blank" rel="noopener" class="work-card featured reveal-up tilt-card">
-            <div class="work-card-top">
-              <span class="badge badge-live"><span class="badge-dot"></span> Live</span>
-              <span class="work-tag">Full-Stack + Automation</span>
-            </div>
-            <h3>Aniplay</h3>
-            <p>End-to-end platform with an automated content pipeline — story production, AI-assisted
-               chapter generation, and a custom publishing workflow running in production.</p>
-            <span class="work-link">Visit aniplay.in <svg width="16" height="16"><use href="#icon-arrow"></use></svg></span>
-          </a>
-          <!-- EDIT: replace with a real second project (name, description, live link) -->
-          <div class="work-card reveal-up tilt-card work-placeholder">
-            <div class="work-card-top"><span class="work-tag">Coming soon</span></div>
-            <h3>Your business here</h3>
-            <p>Next case study slot — designed and built the same way, start to finish.</p>
-          </div>
-          <!-- EDIT: replace with a real third project (name, description, live link) -->
-          <div class="work-card reveal-up tilt-card work-placeholder">
-            <div class="work-card-top"><span class="work-tag">Coming soon</span></div>
-            <h3>Your business here</h3>
-            <p>Another slot, ready for the next client project.</p>
-          </div>
-        </div>
+      <!-- EDIT: replace with a real second project (name, description, live link) -->
+      <div class="card span-2 work-placeholder reveal-up tilt-card" data-accent="mint">
+        <span class="work-tag">Coming soon</span><h3>Your business here</h3><p>Next case study slot, built the same way — start to finish.</p>
       </div>
-    </section>
+      <!-- EDIT: replace with a real third project (name, description, live link) -->
+      <div class="card span-2 work-placeholder reveal-up tilt-card" data-accent="mint">
+        <span class="work-tag">Coming soon</span><h3>Your business here</h3><p>Another slot, ready for the next client project.</p>
+      </div>
 
-    <!-- ============ TESTIMONIALS ============ -->
-    <section class="section section-alt" id="testimonials" data-accent="mint">
-      <div class="container">
-        <p class="eyebrow reveal-up">Client feedback</p>
-        <h2 class="section-title reveal-up">What it's like to work together.</h2>
-      </div>
-      <!-- EDIT: replace all three with real client reviews once available -->
-      <div class="marquee marquee-slow">
-        <div class="marquee-track">
-          <div class="review-card"><div class="review-stars"><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and the site actually looked like what we asked for."</p><span>— Client, placeholder</span></div>
-          <div class="review-card"><div class="review-stars"><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end so we didn't have to manage three different freelancers."</p><span>— Client, placeholder</span></div>
-          <div class="review-card"><div class="review-stars"><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg></div><p>"Still gets things fixed within the day, months after launch."</p><span>— Client, placeholder</span></div>
-          <div class="review-card"><div class="review-stars"><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and the site actually looked like what we asked for."</p><span>— Client, placeholder</span></div>
-          <div class="review-card"><div class="review-stars"><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg><svg width="16" height="16"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end so we didn't have to manage three different freelancers."</p><span>— Client, placeholder</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section" id="contact" data-accent="coral">
-      <div class="container contact-grid">
-        <div class="contact-info reveal-up">
-          <p class="eyebrow">Let's build something</p>
-          <h2 class="section-title">Tell me about your project.</h2>
-          <p class="contact-lede">Fill the form and it opens straight into WhatsApp — no inbox, no waiting on email. Or just message me directly.</p>
-          <a href="#" id="waDirectLink" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-magnetic">
-            <svg width="18" height="18"><use href="#icon-chat"></use></svg> Chat on WhatsApp
-          </a>
-          <div class="contact-meta">
-            <a href="mailto:cy8303581@gmail.com" class="contact-meta-item"><svg width="16" height="16"><use href="#icon-mail"></use></svg> cy8303581@gmail.com</a>
-            <!-- EDIT: add real GitHub/LinkedIn/X profile links -->
-            <a href="#" class="contact-meta-item"><svg width="16" height="16"><use href="#icon-github"></use></svg> GitHub</a>
-            <a href="#" class="contact-meta-item"><svg width="16" height="16"><use href="#icon-linkedin"></use></svg> LinkedIn</a>
-          </div>
-        </div>
-        <form class="contact-form reveal-up" id="waForm">
+      <section class="card span-4 contact-card reveal-up" id="contact" data-accent="amber">
+        <h3 class="card-label">Let's build something</h3>
+        <p class="contact-lede">Fill this in and it opens straight into WhatsApp — no inbox, no waiting on email.</p>
+        <form class="wa-form" id="waForm">
           <div class="form-row">
             <label>Your name<input type="text" id="fName" required placeholder="Full name" /></label>
             <label>Business name<input type="text" id="fCompany" placeholder="Company / brand" /></label>
           </div>
-          <label>Project type
-            <select id="fType">
-              <option>New website</option>
-              <option>Redesign existing site</option>
-              <option>E-commerce store</option>
-              <option>Automation / AI integration</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>Budget range
-            <select id="fBudget">
-              <option>Under ₹15,000</option>
-              <option>₹15,000 – ₹40,000</option>
-              <option>₹40,000 – ₹1,00,000</option>
-              <option>₹1,00,000+</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-          <label>Project details<textarea id="fMessage" rows="4" placeholder="What are you trying to build?"></textarea></label>
-          <button type="submit" class="btn btn-primary btn-lg btn-magnetic full-width">
-            <svg width="18" height="18"><use href="#icon-chat"></use></svg> Send on WhatsApp
+          <div class="form-row">
+            <label>Project type
+              <select id="fType">
+                <option>New website</option>
+                <option>Redesign existing site</option>
+                <option>E-commerce store</option>
+                <option>Automation / AI integration</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Budget range
+              <select id="fBudget">
+                <option>Under ₹15,000</option>
+                <option>₹15,000 – ₹40,000</option>
+                <option>₹40,000 – ₹1,00,000</option>
+                <option>₹1,00,000+</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label>Project details<textarea id="fMessage" rows="3" placeholder="What are you trying to build?"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-magnetic full-width">
+            <svg width="17" height="17"><use href="#icon-chat"></use></svg> Send on WhatsApp
           </button>
         </form>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#home" class="nav-logo">CY<span>.studio</span></a>
-      <p>&copy; <span id="year"></span> Chandresh Yadav. Built and designed by me — obviously.</p>
-      <div class="footer-social">
-        <a href="#" aria-label="GitHub"><svg width="18" height="18"><use href="#icon-github"></use></svg></a>
-        <a href="#" aria-label="LinkedIn"><svg width="18" height="18"><use href="#icon-linkedin"></use></svg></a>
-        <a href="#" id="waFooterLink" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18"><use href="#icon-chat"></use></svg></a>
-      </div>
-    </div>
-  </footer>
+    </main>
+  </div>
 
   <a href="#" id="waFloat" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg width="26" height="26"><use href="#icon-chat"></use></svg>
+    <svg width="24" height="24"><use href="#icon-chat"></use></svg>
   </a>
   <button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg width="18" height="18" style="transform:rotate(-90deg)"><use href="#icon-arrow"></use></svg>
+    <svg width="17" height="17" style="transform:rotate(-90deg)"><use href="#icon-arrow"></use></svg>
   </button>
 
   <script src="js/main.js"></script>

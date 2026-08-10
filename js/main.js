@@ -6,13 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const ACCENTS = { amber: '#ffb020', coral: '#ff5b4a', violet: '#9b6bff', mint: '#2fd9a8' };
 
   /* ---------- Preloader ---------- */
-  window.addEventListener('load', () => {
-    setTimeout(() => document.body.classList.add('loaded'), 400);
-  });
+  window.addEventListener('load', () => setTimeout(() => document.body.classList.add('loaded'), 400));
 
-  /* ---------- WhatsApp links (float button, footer, direct CTA) ---------- */
+  /* ---------- WhatsApp links (float button, sidebar CTA) ---------- */
   const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
-  ['waFloat', 'waFooterLink', 'waDirectLink'].forEach(id => {
+  ['waFloat', 'waDirectLink'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.href = waUrl("Hi Chandresh, I'd like to talk about a website project.");
   });
@@ -21,45 +19,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Navbar scroll state + progress bar ---------- */
-  const navbar = document.getElementById('navbar');
-  const navProgress = document.getElementById('navProgress');
+  /* ---------- Back-to-top visibility ---------- */
   const backToTop = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    navbar.classList.toggle('scrolled', y > 10);
-    backToTop.classList.toggle('visible', y > 500);
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    navProgress.style.width = `${h > 0 ? (y / h) * 100 : 0}%`;
-  }, { passive: true });
+  window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 500), { passive: true });
 
-  /* ---------- Mobile menu ---------- */
-  const navLinks = document.getElementById('navLinks');
-  const navToggleIcon = document.getElementById('navToggleIcon');
-  window.toggleMenu = () => {
-    const open = navLinks.classList.toggle('open');
-    navToggleIcon.setAttribute('href', open ? '#icon-close' : '#icon-menu');
-  };
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggleIcon.setAttribute('href', '#icon-menu');
-  }));
-
-  /* ---------- Active nav link + section accent tracking ---------- */
-  const sections = document.querySelectorAll('main section[id], .hero[id]');
-  const navAnchors = document.querySelectorAll('.nav-link');
-  const sectionObserver = new IntersectionObserver((entries) => {
+  /* ---------- Sidebar scrollspy + moving indicator ---------- */
+  const navLinks = [...document.querySelectorAll('.side-nav-link')];
+  const indicator = document.getElementById('navIndicator');
+  const navTargets = navLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
-      const accentKey = entry.target.dataset.accent;
-      if (accentKey && ACCENTS[accentKey]) {
-        document.documentElement.style.setProperty('--accent', ACCENTS[accentKey]);
-      }
+      const link = navLinks.find(a => a.dataset.target === entry.target.id);
+      if (!link) return;
+      navLinks.forEach(a => a.classList.remove('active'));
+      link.classList.add('active');
+      indicator.style.transform = `translateY(${link.offsetTop}px)`;
+      indicator.style.height = `${link.offsetHeight}px`;
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  navTargets.forEach(el => navObserver.observe(el));
+
+  /* ---------- Section accent tracking (every bento card) ---------- */
+  const accentObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const key = entry.target.dataset.accent;
+      if (key && ACCENTS[key]) document.documentElement.style.setProperty('--accent', ACCENTS[key]);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => sectionObserver.observe(s));
+  document.querySelectorAll('.card[data-accent]').forEach(el => accentObserver.observe(el));
 
   /* ---------- Scroll reveal ---------- */
   const revealObserver = new IntersectionObserver((entries) => {
@@ -69,21 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
   document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-
-  /* ---------- Timeline sequential light-up ---------- */
-  const timelineItems = document.querySelectorAll('.timeline-item');
-  const timelineObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = [...timelineItems].indexOf(entry.target);
-        setTimeout(() => entry.target.classList.add('lit'), idx * 120);
-        timelineObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  timelineItems.forEach(el => timelineObserver.observe(el));
 
   /* ---------- Hero title scramble-decode ---------- */
   const scrambleEl = document.getElementById('scrambleTitle');
@@ -155,11 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ring = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
     window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; dot.style.left = `${mx}px`; dot.style.top = `${my}px`; });
-    const loop = () => {
-      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-      ring.style.left = `${rx}px`; ring.style.top = `${ry}px`;
-      requestAnimationFrame(loop);
-    };
+    const loop = () => { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.left = `${rx}px`; ring.style.top = `${ry}px`; requestAnimationFrame(loop); };
     loop();
     document.addEventListener('mousedown', () => ring.classList.add('press'));
     document.addEventListener('mouseup', () => ring.classList.remove('press'));
@@ -172,8 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.btn-magnetic').forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
-        const px = (e.clientX - r.left - r.width / 2) * 0.3;
-        const py = (e.clientY - r.top - r.height / 2) * 0.3;
+        const px = (e.clientX - r.left - r.width / 2) * 0.25;
+        const py = (e.clientY - r.top - r.height / 2) * 0.25;
         btn.style.transform = `translate(${px}px, ${py}px)`;
       });
       btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
@@ -186,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(700px) rotateX(${-py * 6}deg) rotateY(${px * 6}deg) translateZ(4px)`;
+      card.style.transform = `perspective(700px) rotateX(${-py * 5}deg) rotateY(${px * 5}deg) translateZ(2px)`;
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
