@@ -79,13 +79,22 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .span-4 { grid-column: span 4; }
 .span-2 { grid-column: span 2; }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; position: relative; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease); }
-.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; position: relative; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: 0 16px 40px -20px color-mix(in srgb, var(--accent) 50%, transparent); }
+.card::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 40%, color-mix(in srgb, var(--accent) 16%, transparent) 50%, transparent 60%); transform: translateX(-120%); transition: transform .7s var(--ease); }
+.card:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) { .card::after { display: none; } }
 .card-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .scroll-hint { font-size: .68rem; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--text-dim); opacity: .7; }
 
 .intro-card { position: relative; }
-.intro-card::before { content: ''; position: absolute; inset: -30%; background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--amber) 26%, transparent), transparent 55%), radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--coral) 20%, transparent), transparent 55%); filter: blur(50px); animation: mesh-drift 16s ease-in-out infinite alternate; z-index: 0; }
+/* Static by default — the animated blur+transform version below is heavy on the GPU and,
+   stacked with the particle canvas, is what made the whole card look like it was vibrating
+   on phones/low-power devices. Only capable desktops with motion allowed get the drift. */
+.intro-card::before { content: ''; position: absolute; inset: -30%; background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--amber) 26%, transparent), transparent 55%), radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--coral) 20%, transparent), transparent 55%); filter: blur(50px); z-index: 0; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .intro-card::before { animation: mesh-drift 16s ease-in-out infinite alternate; }
+}
 .intro-particles { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
 .intro-card > *:not(.intro-particles) { position: relative; z-index: 1; }
 @keyframes mesh-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-3%,3%) scale(1.06); } }
@@ -147,9 +156,12 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .wa-form textarea { resize: vertical; }
 
 /* ============ WHATSAPP FLOAT + BACK TO TOP ============ */
-.whatsapp-float { position: fixed; bottom: 26px; right: 26px; z-index: 500; width: 54px; height: 54px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; color: #14100a; box-shadow: 0 8px 26px -6px rgba(255,91,74,.6); }
+.whatsapp-float { position: fixed; bottom: 26px; right: 26px; z-index: 500; width: 54px; height: 54px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; color: #14100a; box-shadow: 0 8px 26px -6px rgba(255,91,74,.6); animation: wa-bob 3s ease-in-out infinite; }
+.whatsapp-float:hover { animation-play-state: paused; transform: scale(1.08); }
 .whatsapp-float::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--coral); animation: wa-pulse 2s ease-out infinite; }
 @keyframes wa-pulse { 0% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes wa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .whatsapp-float { animation: none; } }
 .back-to-top { position: fixed; bottom: 26px; right: 90px; z-index: 500; width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .back-to-top.visible { opacity: 1; pointer-events: auto; }
 .back-to-top:hover { transform: translateY(-3px); border-color: var(--accent); }

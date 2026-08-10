@@ -170,19 +170,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Intro card: mouse-reactive particle constellation (canvas) ---------- */
+  // Desktop-with-a-mouse only: on touch/low-power devices this was the thing making the
+  // whole card look like it's vibrating (undersized canvas buffer stretched by CSS, plus
+  // a 60fps loop competing with the blurred gradient layer for the GPU). Gated + throttled
+  // + DPR-aware now so it stays smooth instead of janky.
   const introCanvas = document.getElementById('introParticles');
-  if (introCanvas && !prefersReducedMotion) {
+  if (introCanvas && isFinePointer && !prefersReducedMotion) {
     const ctx = introCanvas.getContext('2d');
     const card = introCanvas.closest('.intro-card');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w, h;
-    const resize = () => { w = introCanvas.width = card.clientWidth; h = introCanvas.height = card.clientHeight; };
+    const resize = () => {
+      w = card.clientWidth; h = card.clientHeight;
+      introCanvas.width = w * dpr; introCanvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
     resize();
     window.addEventListener('resize', resize);
 
-    const COUNT = 34;
+    const COUNT = 24;
     const particles = Array.from({ length: COUNT }, () => ({
       x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+      vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
     }));
     let mx = -9999, my = -9999;
     card.addEventListener('mousemove', (e) => { const r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
@@ -192,9 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0 }).observe(card);
 
     const LINK_DIST = 110;
-    const draw = () => {
+    let lastFrame = 0;
+    const FRAME_INTERVAL = 1000 / 30; // throttle to ~30fps, plenty smooth for a background effect
+    const draw = (now) => {
       requestAnimationFrame(draw);
-      if (!visible) return;
+      if (!visible || now - lastFrame < FRAME_INTERVAL) return;
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
       particles.forEach(p => {
         p.x += p.vx; p.y += p.vy;
@@ -221,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     };
-    draw();
+    requestAnimationFrame(draw);
   }
 
   /* ---------- Contact form -> WhatsApp ---------- */
