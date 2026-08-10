@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* EDIT: replace with the real WhatsApp number — country code + number, no + or spaces */
-  const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+  const WHATSAPP_NUMBER = '917354095910';
 
   const ACCENTS = { amber: '#ffb020', coral: '#ff5b4a', violet: '#9b6bff', mint: '#2fd9a8' };
 
@@ -65,9 +64,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrambleEl = document.getElementById('scrambleTitle');
   if (scrambleEl) {
     const finalText = scrambleEl.dataset.text || scrambleEl.textContent;
+    // Render the real text first to measure its settled height, then lock that
+    // height so the random scramble characters (which wrap differently) can't
+    // reflow the card and shove the rest of the grid up/down while it plays.
+    scrambleEl.textContent = finalText;
+    scrambleEl.style.minHeight = `${scrambleEl.offsetHeight}px`;
+
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
     let frame = 0;
-    const totalFrames = 28;
+    const totalFrames = 46;      // slower, more deliberate decode (was 28)
+    const frameDelay = 34;       // ms between frames (was 18) — ~1.6s total
     scrambleEl.textContent = '';
     const step = () => {
       frame++;
@@ -78,10 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
         out += i < revealCount ? finalText[i] : chars[Math.floor(Math.random() * chars.length)];
       }
       scrambleEl.textContent = out;
-      if (frame < totalFrames) requestAnimationFrame(() => setTimeout(step, 18));
+      if (frame < totalFrames) setTimeout(step, frameDelay);
       else scrambleEl.textContent = finalText;
     };
-    setTimeout(step, 500);
+    setTimeout(step, 550);
   }
 
   /* ---------- Typed role cycler ---------- */
@@ -162,6 +168,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
+
+  /* ---------- Intro card: mouse-reactive particle constellation (canvas) ---------- */
+  const introCanvas = document.getElementById('introParticles');
+  if (introCanvas && !prefersReducedMotion) {
+    const ctx = introCanvas.getContext('2d');
+    const card = introCanvas.closest('.intro-card');
+    let w, h;
+    const resize = () => { w = introCanvas.width = card.clientWidth; h = introCanvas.height = card.clientHeight; };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COUNT = 34;
+    const particles = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+    }));
+    let mx = -9999, my = -9999;
+    card.addEventListener('mousemove', (e) => { const r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    card.addEventListener('mouseleave', () => { mx = -9999; my = -9999; });
+
+    let visible = true;
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0 }).observe(card);
+
+    const LINK_DIST = 110;
+    const draw = () => {
+      requestAnimationFrame(draw);
+      if (!visible) return;
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
+      });
+      // ponytail: O(n^2) pair check — fine under ~50 particles, switch to a spatial grid if COUNT grows a lot
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i], b = particles[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LINK_DIST) {
+            ctx.strokeStyle = `rgba(255,176,32,${0.16 * (1 - d / LINK_DIST)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(particles[i].x - mx, particles[i].y - my);
+        if (dm < 140) {
+          ctx.strokeStyle = `rgba(255,91,74,${0.35 * (1 - dm / 140)})`;
+          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(mx, my); ctx.stroke();
+        }
+      }
+    };
+    draw();
+  }
 
   /* ---------- Contact form -> WhatsApp ---------- */
   const waForm = document.getElementById('waForm');
