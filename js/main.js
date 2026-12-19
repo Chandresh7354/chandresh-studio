@@ -1,260 +1,201 @@
-document.addEventListener('DOMContentLoaded', () => {
+const WHATSAPP = '917354095910';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const waUrl = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-  const WHATSAPP_NUMBER = '917354095910';
+$$('[data-wa]').forEach(a => { a.href = waUrl("Hi Chandresh, I'd like to talk about a project."); });
+$('#year').textContent = new Date().getFullYear();
 
-  const ACCENTS = { amber: '#ffb020', coral: '#ff5b4a', violet: '#9b6bff', mint: '#2fd9a8' };
+const nav = $('.nav');
+const onScroll = () => nav.classList.toggle('stuck', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-  /* ---------- Preloader ---------- */
-  window.addEventListener('load', () => setTimeout(() => document.body.classList.add('loaded'), 400));
+const range = $('#range');
+const setCut = v => {
+  $('#compare').style.setProperty('--p', `${v}%`);
+  $('.dim').style.setProperty('--p', `${v}%`);
+  $('#dimBp').style.visibility = v < 20 ? 'hidden' : '';
+  $('#dimLive').style.visibility = v > 80 ? 'hidden' : '';
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sweep;
+const sweepTo = (to, ms, wait) => {
+  cancelAnimationFrame(sweep);
+  if (calm) { range.value = to; setCut(to); return; }
+  range.value = 100;
+  setCut(100);
+  const start = performance.now() + wait;
+  const frame = now => {
+    const t = Math.min(Math.max((now - start) / ms, 0), 1);
+    const v = 100 + (to - 100) * (1 - (1 - t) ** 4);
+    range.value = v;
+    setCut(v);
+    if (t < 1) sweep = requestAnimationFrame(frame);
+  };
+  sweep = requestAnimationFrame(frame);
+};
+range.addEventListener('input', () => { cancelAnimationFrame(sweep); setCut(+range.value); });
 
-  /* ---------- WhatsApp links (float button, sidebar CTA) ---------- */
-  const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
-  ['waFloat', 'waDirectLink'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.href = waUrl("Hi Chandresh, I'd like to talk about a website project.");
+const KINDS = {
+  food: { label: 'restaurant', name: 'Asha Kitchen', line: 'Fresh from the tandoor, every evening from six.', cta: 'Book a table', nav: ['Menu', 'Visit'], title: 'Tonight', rows: [['Paneer tikka', '₹240'], ['Dal makhani', '₹210'], ['Butter naan', '₹45'], ['Masala chai', '₹40']], foot: ['Open till 11 pm', 'Order on WhatsApp', 'Get directions'] },
+  clinic: { label: 'clinic', name: 'Sunrise Clinic', line: 'Book a visit in under a minute and skip the waiting room.', cta: 'Book a visit', nav: ['Doctors', 'Timings'], title: 'Pick a time today', slots: ['10:00', '10:30', '11:00', '11:30', '12:00', '4:30', '5:00', '5:30', '6:00'], foot: ['Open Monday to Saturday', 'Call reception', 'Get directions'] },
+  salon: { label: 'salon', name: 'Rosewood Salon', line: 'Hair, skin and bridal, with a chair kept ready for you.', cta: 'Book a chair', nav: ['Services', 'Bridal'], title: 'Popular', rows: [['Haircut and wash', '₹450'], ['Keratin', '₹3,200'], ['Facial', '₹900'], ['Bridal trial', '₹2,500']], foot: ['Open every day', 'Message us', 'Get directions'] },
+  shop: { label: 'shop', name: 'Meera Store', line: 'New arrivals every week, delivered to your door.', cta: 'Shop now', nav: ['New in', 'Offers'], title: 'Your cart', rows: [['Cotton kurta', '₹899'], ['Block print dupatta', '₹549'], ['Delivery', 'Free'], ['Total', '₹1,448']], pay: 'Pay with UPI', foot: ['Easy returns', 'Track an order', 'Chat with us'] },
+  class: { label: 'coaching centre', name: 'Aarav Classes', line: 'Small batches and a teacher who knows your name.', cta: 'Book a free demo', nav: ['Courses', 'Results'], title: 'Next batches', rows: [['Class 10 maths', '5 pm'], ['Class 12 physics', '6 pm'], ['Spoken English', '7 pm'], ['JEE foundation', 'Sunday']], foot: ['Admissions open', 'Call the office', 'Get directions'] },
+  repair: { label: 'repair shop', name: 'Quickfix Repairs', line: 'Phones and laptops fixed, with updates at every step.', cta: 'Book a repair', nav: ['Services', 'Prices'], title: 'Track your repair', steps: ['Received', 'Checked', 'Being repaired', 'Ready for pickup'], foot: ['Open till 9 pm', 'Pickup available', 'Get directions'] },
+};
+const make = (tag, cls, ...kids) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  kids.flat().forEach(k => {
+    if (typeof k === 'string') { const s = document.createElement('span'); s.textContent = k; k = s; }
+    el.append(k);
   });
-
-  /* ---------- Footer year ---------- */
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- Back-to-top visibility ---------- */
-  const backToTop = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 500), { passive: true });
-
-  /* ---------- Sidebar scrollspy + moving indicator ---------- */
-  const navLinks = [...document.querySelectorAll('.side-nav-link')];
-  const indicator = document.getElementById('navIndicator');
-  const navTargets = navLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const link = navLinks.find(a => a.dataset.target === entry.target.id);
-      if (!link) return;
-      navLinks.forEach(a => a.classList.remove('active'));
-      link.classList.add('active');
-      indicator.style.transform = `translateY(${link.offsetTop}px)`;
-      indicator.style.height = `${link.offsetHeight}px`;
-    });
-  }, { rootMargin: '-40% 0px -50% 0px' });
-  navTargets.forEach(el => navObserver.observe(el));
-
-  /* ---------- Section accent tracking (every bento card) ---------- */
-  const accentObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const key = entry.target.dataset.accent;
-      if (key && ACCENTS[key]) document.documentElement.style.setProperty('--accent', ACCENTS[key]);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.card[data-accent]').forEach(el => accentObserver.observe(el));
-
-  /* ---------- Scroll reveal ---------- */
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('in-view'), i * 60);
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-
-  /* ---------- Hero title scramble-decode ---------- */
-  const scrambleEl = document.getElementById('scrambleTitle');
-  if (scrambleEl) {
-    const finalText = scrambleEl.dataset.text || scrambleEl.textContent;
-    // Render the real text first to measure its settled height, then lock that
-    // height so the random scramble characters (which wrap differently) can't
-    // reflow the card and shove the rest of the grid up/down while it plays.
-    scrambleEl.textContent = finalText;
-    scrambleEl.style.minHeight = `${scrambleEl.offsetHeight}px`;
-
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-    let frame = 0;
-    const totalFrames = 46;      // slower, more deliberate decode (was 28)
-    const frameDelay = 34;       // ms between frames (was 18) — ~1.6s total
-    scrambleEl.textContent = '';
-    const step = () => {
-      frame++;
-      const revealCount = Math.floor((frame / totalFrames) * finalText.length);
-      let out = '';
-      for (let i = 0; i < finalText.length; i++) {
-        if (finalText[i] === ' ') { out += ' '; continue; }
-        out += i < revealCount ? finalText[i] : chars[Math.floor(Math.random() * chars.length)];
-      }
-      scrambleEl.textContent = out;
-      if (frame < totalFrames) setTimeout(step, frameDelay);
-      else scrambleEl.textContent = finalText;
-    };
-    setTimeout(step, 550);
-  }
-
-  /* ---------- Typed role cycler ---------- */
-  const roles = ['a web designer', 'a full-stack developer', 'your next website\'s builder', 'an automation & AI integrator'];
-  const typedEl = document.getElementById('typedRole');
-  if (typedEl) {
-    let roleIdx = 0, charIdx = 0, deleting = false;
-    const tick = () => {
-      const current = roles[roleIdx];
-      charIdx += deleting ? -1 : 1;
-      typedEl.textContent = current.slice(0, charIdx);
-      let delay = deleting ? 40 : 70;
-      if (!deleting && charIdx === current.length) { delay = 1400; deleting = true; }
-      else if (deleting && charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; delay = 300; }
-      setTimeout(tick, delay);
-    };
-    tick();
-  }
-
-  /* ---------- Stats count-up ---------- */
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const duration = 1200;
-      const start = performance.now();
-      const run = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.floor(eased * target);
-        if (p < 1) requestAnimationFrame(run);
-        else el.textContent = target;
-      };
-      requestAnimationFrame(run);
-      statObserver.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
-
-  /* ---------- Custom cursor: dot + ring, accent-aware ---------- */
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (isFinePointer && !prefersReducedMotion) {
-    document.documentElement.classList.add('has-cursor');
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; dot.style.left = `${mx}px`; dot.style.top = `${my}px`; });
-    const loop = () => { rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.left = `${rx}px`; ring.style.top = `${ry}px`; requestAnimationFrame(loop); };
-    loop();
-    document.addEventListener('mousedown', () => ring.classList.add('press'));
-    document.addEventListener('mouseup', () => ring.classList.remove('press'));
-    document.querySelectorAll('a, button, input, select, textarea, .tilt-card').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('pointer'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('pointer'));
-    });
-
-    /* ---------- Magnetic buttons ---------- */
-    document.querySelectorAll('.btn-magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const px = (e.clientX - r.left - r.width / 2) * 0.25;
-        const py = (e.clientY - r.top - r.height / 2) * 0.25;
-        btn.style.transform = `translate(${px}px, ${py}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  /* ---------- Tilt cards ---------- */
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(700px) rotateX(${-py * 5}deg) rotateY(${px * 5}deg) translateZ(2px)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  return el;
+};
+const biz = $('#biz');
+const kinds = $$('[name="kind"]');
+const kind = () => $('[name="kind"]:checked').value;
+const bizName = () => biz.value.trim() || KINDS[kind()].name;
+const fit = name => {
+  const longest = Math.max(...name.split(/\s+/).map(w => w.length));
+  return Math.max(3, Math.min(8.6, 42 / longest, 92 / name.length + 1));
+};
+const fillSite = el => {
+  const k = KINDS[kind()];
+  const name = bizName();
+  el.dataset.k = kind();
+  el.style.setProperty('--fit', fit(name));
+  const body = k.slots ? make('div', 'm-slots', k.slots.map((t, i) => make('i', i === 4 ? 'on' : '', t)))
+    : k.steps ? make('div', '', k.steps.map((t, i) => make('p', `m-step${i < 3 ? ' on' : ''}`, t)))
+    : make('div', '', k.rows.map(([a, b]) => make('p', 'm-row', a, make('i', '', b))));
+  const panel = make('div', 'm-panel', make('b', '', k.title), body);
+  if (k.pay) panel.append(make('p', 'm-btn', k.pay));
+  el.replaceChildren(
+    make('div', 'm-nav', make('b', '', name), k.nav.map(t => make('i', '', t)), make('p', 'm-btn', k.cta)),
+    make('div', 'm-main', make('div', '', make('p', 'm-name', name), make('p', 'm-line', k.line), make('p', 'm-btn', k.cta)), panel),
+    make('div', 'm-foot', k.foot),
+  );
+};
+const REST = 8;
+const syncName = () => {
+  const name = bizName();
+  $$('.site').forEach(el => {
+    el.style.setProperty('--fit', fit(name));
+    $$('.m-nav b span, .m-name span', el).forEach(s => { s.textContent = name; });
   });
+  biz.placeholder = KINDS[kind()].name;
+  const typed = biz.value.trim();
+  $('#want').href = waUrl(typed
+    ? `Hi Chandresh, I tried the preview on your site for ${typed} (${KINDS[kind()].label}). I'd like a website like this.`
+    : `Hi Chandresh, I saw the ${KINDS[kind()].label} preview on your site. I'd like a website like this.`);
+  $('#fCompany').value = typed;
+  $('#dName').textContent = typed || 'Your business';
+};
+const showSite = (ms = 1100, wait = 800) => {
+  $$('.site').forEach(fillSite);
+  syncName();
+  sweepTo(REST, ms, wait);
+};
 
-  /* ---------- Intro card: mouse-reactive particle constellation (canvas) ---------- */
-  // Desktop-with-a-mouse only: on touch/low-power devices this was the thing making the
-  // whole card look like it's vibrating (undersized canvas buffer stretched by CSS, plus
-  // a 60fps loop competing with the blurred gradient layer for the GPU). Gated + throttled
-  // + DPR-aware now so it stays smooth instead of janky.
-  const introCanvas = document.getElementById('introParticles');
-  if (introCanvas && isFinePointer && !prefersReducedMotion) {
-    const ctx = introCanvas.getContext('2d');
-    const card = introCanvas.closest('.intro-card');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w, h;
-    const resize = () => {
-      w = card.clientWidth; h = card.clientHeight;
-      introCanvas.width = w * dpr; introCanvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener('resize', resize);
+let tour;
+const stopTour = () => clearTimeout(tour);
+const nextStop = i => {
+  tour = setTimeout(() => {
+    if (document.hidden || $('.stage').getBoundingClientRect().bottom < 0) return nextStop(i);
+    kinds[i % kinds.length].checked = true;
+    showSite();
+    if (i < kinds.length) nextStop(i + 1);
+  }, i === 1 ? 5500 : 4200);
+};
+showSite(1300, 1300);
+if (!calm) nextStop(1);
+['pointerdown', 'focusin', 'keydown'].forEach(ev => $('.hero').addEventListener(ev, stopTour));
+kinds.forEach(r => r.addEventListener('change', () => showSite()));
+biz.addEventListener('input', syncName);
+$('#tryForm').addEventListener('submit', e => { e.preventDefault(); biz.blur(); });
 
-    const COUNT = 24;
-    const particles = Array.from({ length: COUNT }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
-    }));
-    let mx = -9999, my = -9999;
-    card.addEventListener('mousemove', (e) => { const r = card.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    card.addEventListener('mouseleave', () => { mx = -9999; my = -9999; });
+const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  reveal.unobserve(e.target);
+}), { threshold: .2 });
+$$('.card, h2, .services > div, .sign').forEach(el => reveal.observe(el));
 
-    let visible = true;
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0 }).observe(card);
+const clip = $('.shot video');
+const playBtn = $('.play');
+let wanted = !calm;
+const syncClip = on => {
+  if (on) clip.play().catch(() => {}); else clip.pause();
+};
+new IntersectionObserver(([e]) => syncClip(e.isIntersecting && wanted), { threshold: .3 }).observe(clip);
+['play', 'pause'].forEach(ev => clip.addEventListener(ev, () => {
+  playBtn.setAttribute('aria-pressed', !clip.paused);
+  playBtn.setAttribute('aria-label', clip.paused ? 'Play the clip' : 'Pause the clip');
+}));
+playBtn.addEventListener('click', () => { wanted = clip.paused; syncClip(wanted); });
 
-    const LINK_DIST = 110;
-    let lastFrame = 0;
-    const FRAME_INTERVAL = 1000 / 30; // throttle to ~30fps, plenty smooth for a background effect
-    const draw = (now) => {
-      requestAnimationFrame(draw);
-      if (!visible || now - lastFrame < FRAME_INTERVAL) return;
-      lastFrame = now;
-      ctx.clearRect(0, 0, w, h);
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
-      });
-      // ponytail: O(n^2) pair check — fine under ~50 particles, switch to a spatial grid if COUNT grows a lot
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK_DIST) {
-            ctx.strokeStyle = `rgba(255,176,32,${0.16 * (1 - d / LINK_DIST)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-        const dm = Math.hypot(particles[i].x - mx, particles[i].y - my);
-        if (dm < 140) {
-          ctx.strokeStyle = `rgba(255,91,74,${0.35 * (1 - dm / 140)})`;
-          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(mx, my); ctx.stroke();
-        }
-      }
-    };
-    requestAnimationFrame(draw);
-  }
+const steps = $$('.steps li');
+let redraw = 0;
+const stepWatch = new IntersectionObserver(entries => {
+  const hit = entries.find(e => e.isIntersecting);
+  if (!hit) return;
+  steps.forEach(li => li.classList.toggle('on', li === hit.target));
+  const n = steps.indexOf(hit.target) + 1;
+  if (n === 2 && $('#sheet').dataset.step === '1') $('.s-bp').src = `assets/work/tools.svg?${++redraw}`;
+  $('#sheet').dataset.step = n;
+  $('.steps').style.setProperty('--n', n);
+  $('#sheetCap').textContent = hit.target.dataset.cap;
+}, { rootMargin: '-58% 0px -41% 0px' });
+steps.forEach(li => stepWatch.observe(li));
 
-  /* ---------- Contact form -> WhatsApp ---------- */
-  const waForm = document.getElementById('waForm');
-  if (waForm) {
-    waForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('fName').value.trim();
-      const company = document.getElementById('fCompany').value.trim();
-      const type = document.getElementById('fType').value;
-      const budget = document.getElementById('fBudget').value;
-      const message = document.getElementById('fMessage').value.trim();
-      const lines = [
-        `Hi Chandresh, I'd like to talk about a website project.`,
-        `Name: ${name}`,
-        company && `Business: ${company}`,
-        `Project type: ${type}`,
-        `Budget: ${budget}`,
-        message && `Details: ${message}`,
-      ].filter(Boolean);
-      window.open(waUrl(lines.join('\n')), '_blank');
-    });
-  }
+const parts = $$('[data-part]');
+const drawDraft = () => {
+  parts.forEach(box => { $(`[data-for="${box.dataset.part}"]`).hidden = !box.checked; });
+  const n = parts.filter(box => box.checked).length;
+  $('#draftCap').textContent = n ? `Home page with ${n} ${n === 1 ? 'extra' : 'extras'}` : 'Home page';
+};
+parts.forEach(box => box.addEventListener('change', () => {
+  const blocks = $$('.draft > :not([hidden], .d-float, .d-chat)');
+  const before = blocks.map(el => el.offsetTop);
+  drawDraft();
+  if (!calm) blocks.forEach((el, i) => {
+    const dy = before[i] - el.offsetTop;
+    if (dy && !el.hidden) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
+  });
+}));
+drawDraft();
+
+$('#fCompany').addEventListener('input', e => { $('#dName').textContent = e.target.value.trim() || 'Your business'; });
+
+$('#waForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = id => $(id).value.trim();
+  const wanted = parts.filter(box => box.checked).map(box => box.value).join(', ');
+  const text = [
+    "Hi Chandresh, I'd like to talk about a project.",
+    `Name: ${val('#fName')}`,
+    val('#fCompany') && `Business: ${val('#fCompany')}`,
+    `Project type: ${val('#fType')}`,
+    `Budget: ${val('#fBudget')}`,
+    wanted && `Should have: ${wanted}`,
+    val('#fMessage') && `Details: ${val('#fMessage')}`,
+  ].filter(Boolean).join('\n');
+  window.open(waUrl(text), '_blank', 'noopener');
 });
+
+const contact = $('#contact');
+const cross = $('.cross');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  contact.addEventListener('pointermove', e => {
+    const r = contact.getBoundingClientRect();
+    const x = Math.round(e.clientX - r.left);
+    const y = Math.round(e.clientY - r.top);
+    cross.style.setProperty('--x', `${x}px`);
+    cross.style.setProperty('--y', `${y}px`);
+    cross.lastElementChild.textContent = `${x}, ${y}`;
+    cross.classList.toggle('on', !e.target.closest('form, .draft'));
+  });
+  contact.addEventListener('pointerleave', () => cross.classList.remove('on'));
+}

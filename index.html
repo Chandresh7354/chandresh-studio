@@ -1,207 +1,302 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chandresh Yadav — Web Designer & Developer for Growing Businesses</title>
-<meta name="description" content="I design and build fast, high-converting websites for growing businesses. Full-stack development, e-commerce, automation & AI integration." />
-<meta name="theme-color" content="#0b0a10" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandresh Yadav | Websites, online stores and bots</title>
+<meta name="description" content="I design and build websites, online stores and Telegram bots for small businesses. Type your business name and see a sample of your site straight away.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Chandresh Yadav | Websites, online stores and bots">
+<meta property="og:description" content="See your website before you pay for it. Type your business name and watch it take shape.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alexdev.cy8303581.workers.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Geist+Mono:wght@400&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="preloader" id="preloader"><div class="preloader-mark">CY</div></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Chandresh Yadav</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Start a project</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" data-wa href="https://wa.me/917354095910" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7-9-7Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></symbol>
-      <symbol id="icon-code" viewBox="0 0 24 24"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.5A2 2 0 0 0 9.3 17H18a2 2 0 0 0 2-1.6L21.5 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9.5" cy="20.5" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20.5" r="1.3" fill="currentColor"/></symbol>
-      <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2 5 6 5 10 0 2-1 4-2 5l-3 3-3-3c-1-1-2-3-2-5 0-4 2-8 5-10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/><path d="M9 17l-3 4M15 17l3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 5h16v14H4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="m4 6 8 7 8-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/></symbol>
-      <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.4 1-2.5 2.5-2.5S16 11.1 16 12.5V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
-      <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.8-4.6 6.6-.9L12 2.5Z" fill="currentColor"/></symbol>
-      <symbol id="icon-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="currentColor"/><circle cx="9" cy="14" r="1.3" fill="currentColor"/><circle cx="15" cy="14" r="1.3" fill="currentColor"/><path d="M2 12h2M20 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    </defs>
-  </svg>
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-text">
+      <h1><span class="ink">See your</span> <span class="ink">website before</span> <span class="ink">you pay for it</span></h1>
+      <p>Type your business name and watch it take shape. If you like where it's going, I'll design and build the real one.</p>
+    </div>
 
-  <div class="layout">
-    <!-- ============ SIDE PANEL ============ -->
-    <aside class="side-panel">
-      <a href="#top" class="mark">CY<span>.studio</span></a>
-
-      <div class="side-mid">
-        <h1 class="side-name">Chandresh<br/>Yadav</h1>
-        <p class="side-role"><span id="typedRole"></span><span class="typed-cursor">|</span></p>
-        <p class="side-pitch">I design and build full-stack websites for businesses who want to
-          look bigger, convert better, and stop losing customers to a slow, ugly site.</p>
-
-        <nav class="side-nav" id="sideNav">
-          <span class="side-nav-indicator" id="navIndicator"></span>
-          <a href="#services" class="side-nav-link" data-target="services">Services</a>
-          <a href="#process" class="side-nav-link" data-target="process">Process</a>
-          <a href="#work" class="side-nav-link" data-target="work">Work</a>
-          <a href="#testimonials" class="side-nav-link" data-target="testimonials">Reviews</a>
-          <a href="#contact" class="side-nav-link" data-target="contact">Contact</a>
-        </nav>
+    <form class="try" id="tryForm">
+      <label for="biz">Your business name</label>
+      <input id="biz" maxlength="28" autocomplete="organization" placeholder="Asha Kitchen">
+      <div class="kinds" id="kinds" role="radiogroup" aria-label="Type of business">
+        <label><input type="radio" name="kind" value="food" checked><span>Restaurant</span></label>
+        <label><input type="radio" name="kind" value="clinic"><span>Clinic</span></label>
+        <label><input type="radio" name="kind" value="salon"><span>Salon</span></label>
+        <label><input type="radio" name="kind" value="shop"><span>Shop</span></label>
+        <label><input type="radio" name="kind" value="class"><span>Coaching</span></label>
+        <label><input type="radio" name="kind" value="repair"><span>Repair</span></label>
       </div>
+    </form>
 
-      <div class="side-bottom">
-        <a href="#" id="waDirectLink" target="_blank" rel="noopener" class="btn btn-primary btn-magnetic full-width">
-          <svg width="17" height="17"><use href="#icon-chat"></use></svg> Chat on WhatsApp
-        </a>
-        <div class="side-social">
-          <!-- EDIT: add real GitHub/LinkedIn profile links -->
-          <a href="#" aria-label="GitHub"><svg width="17" height="17"><use href="#icon-github"></use></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="17" height="17"><use href="#icon-linkedin"></use></svg></a>
-          <a href="mailto:cy8303581@gmail.com" aria-label="Email"><svg width="17" height="17"><use href="#icon-mail"></use></svg></a>
-        </div>
-        <p class="side-copy">&copy; <span id="year"></span> Chandresh Yadav</p>
+    <div class="stage">
+      <div class="dim" aria-hidden="true"><span id="dimBp">Blueprint</span><span id="dimLive">Finished site</span></div>
+      <div class="compare" id="compare">
+        <div class="site" id="live" aria-hidden="true"></div>
+        <div class="site bp" id="bp" aria-hidden="true"></div>
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        <input type="range" id="range" min="0" max="100" step="0.1" value="8" aria-label="Compare blueprint and finished site">
       </div>
-    </aside>
+      <p class="stage-cap">A quick sample. Yours is designed from scratch. Drag the line to see the blueprint.</p>
+    </div>
 
-    <!-- ============ BENTO GRID ============ -->
-    <main class="bento" id="top">
+    <div class="go">
+      <a class="btn btn-accent" id="want" href="https://wa.me/917354095910" target="_blank" rel="noopener">I want this website</a>
+      <p>Opens WhatsApp. Asking costs nothing.</p>
+    </div>
+  </section>
 
-      <section class="card span-4 intro-card reveal-up" data-accent="amber">
-        <canvas class="intro-particles" id="introParticles"></canvas>
-        <p class="badge"><span class="badge-dot"></span> Available for new projects — Aug 2026</p>
-        <h2 class="scramble" id="scrambleTitle" data-text="Websites that make your business look inevitable.">Websites that make your business look inevitable.</h2>
-      </section>
+  <div class="promises wrap">
+    <div><b>See it first</b><p>You approve the layout before I build.</p></div>
+    <div><b>Talk to the builder</b><p>One person, from first message to launch.</p></div>
+    <div><b>Own all of it</b><p>The code is yours at the end.</p></div>
+  </div>
 
-      <section class="card span-2 stats-card reveal-up" data-accent="coral">
-        <h3 class="card-label">Track record</h3>
-        <div class="stat-row"><span class="stat-number" data-count="30">0</span><span class="stat-plus">+</span><small>Projects shipped</small></div>
-        <div class="stat-row"><span class="stat-number" data-count="3">0</span><small>Years building</small></div>
-        <div class="stat-row"><span class="stat-number" data-count="100">0</span><span class="stat-plus">%</span><small>Client-owned code</small></div>
-      </section>
+  <section class="section wrap" id="work">
+    <div class="head">
+      <h2><span class="ink">Things I've built</span></h2>
+      <p>Real products, shown as they are.</p>
+    </div>
 
-      <section class="card span-2 approach-card reveal-up" data-accent="violet">
-        <h3 class="card-label">Why one person, not an agency</h3>
-        <p>No handoffs, no account managers, no retainer games — you talk directly to the person actually writing the code.</p>
-      </section>
-
-      <section class="card span-4 services-card reveal-up" id="services" data-accent="mint">
-        <h3 class="card-label">What I do <span class="scroll-hint">← drag to scroll →</span></h3>
-        <div class="service-scroll">
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-palette"></use></svg><h4>Website Design</h4><p>Custom, on-brand design — not a template with your logo pasted on it.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-code"></use></svg><h4>Full-Stack Dev</h4><p>Frontend, backend, database — one person who owns the whole build.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-cart"></use></svg><h4>E-Commerce</h4><p>Product catalogs, checkout, payments — built to actually sell.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-zap"></use></svg><h4>Automation & AI</h4><p>Content pipelines, chat workflows, integrations that remove manual work.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-bot"></use></svg><h4>Telegram Bots</h4><p>Custom bots for orders, support, or automated workflows on Telegram.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-rocket"></use></svg><h4>Performance & SEO</h4><p>Fast load times, clean markup, real search visibility.</p></div>
-          <div class="service-tile"><svg width="20" height="20"><use href="#icon-shield"></use></svg><h4>Maintenance</h4><p>Bugs fixed, features added, uptime watched — after launch too.</p></div>
+    <div class="grid">
+      <article class="card card-wide">
+        <div class="card-text">
+          <p class="meta">Platform, live</p>
+          <h3>Aniplay</h3>
+          <p>A Hindi audio story platform. Writing, voice, publishing and listening all run from one system, with an admin panel that takes a story from idea to finished episode.</p>
+          <ul class="facts">
+            <li>Automated story pipeline</li>
+            <li>AI-assisted chapters</li>
+            <li>Player, accounts and credits</li>
+          </ul>
+          <a class="link" href="https://aniplay.in" target="_blank" rel="noopener">Visit aniplay.in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-      </section>
-
-      <section class="card span-2 process-card reveal-up" id="process" data-accent="amber">
-        <h3 class="card-label">How a project runs</h3>
-        <div class="stepper">
-          <div class="step"><span class="step-num">01</span><div><h4>Discovery</h4><p>What your business needs the site to actually do.</p></div></div>
-          <div class="step"><span class="step-num">02</span><div><h4>Design</h4><p>You see it before any production code is written.</p></div></div>
-          <div class="step"><span class="step-num">03</span><div><h4>Build</h4><p>Full-stack development with progress updates.</p></div></div>
-          <div class="step"><span class="step-num">04</span><div><h4>Launch</h4><p>Domain, hosting, deployment — properly handled.</p></div></div>
-          <div class="step"><span class="step-num">05</span><div><h4>Grow</h4><p>Support and new features as the business grows.</p></div></div>
+        <div class="shot shot-duo">
+          <img src="assets/work/aniplay.webp" width="1440" height="690" alt="Aniplay on desktop" loading="lazy">
+          <img class="phone" src="assets/work/aniplay-m.webp" width="390" height="520" alt="Aniplay on a phone" loading="lazy">
         </div>
-      </section>
+      </article>
 
-      <section class="card span-2 testimonials-card reveal-up" id="testimonials" data-accent="coral">
-        <h3 class="card-label">Client feedback</h3>
-        <div class="v-marquee">
-          <div class="v-marquee-track">
-            <!-- EDIT: replace all with real client reviews once available -->
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and it looked exactly like what we asked for."</p><span>— Client, placeholder</span></div>
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end, didn't need three different freelancers."</p><span>— Client, placeholder</span></div>
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Still gets things fixed within the day, months after launch."</p><span>— Client, placeholder</span></div>
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Fast replies, clear timelines, and it looked exactly like what we asked for."</p><span>— Client, placeholder</span></div>
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Handled the whole build end to end, didn't need three different freelancers."</p><span>— Client, placeholder</span></div>
-            <div class="mini-review"><div class="review-stars"><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg><svg width="13" height="13"><use href="#icon-star"></use></svg></div><p>"Still gets things fixed within the day, months after launch."</p><span>— Client, placeholder</span></div>
+      <article class="card c7">
+        <div class="shot"><img class="pan" src="assets/work/tech-revive-tall.webp" width="1440" height="2900" alt="Tech Revive Solutions home page" loading="lazy"></div>
+        <div class="card-text">
+          <p class="meta">Business site and store, handed over</p>
+          <h3>Tech Revive Solutions</h3>
+          <p>For a laptop repair shop in Bhopal. It started as a booking page and grew into a store with cart, checkout, coupons, stock, PDF invoices and an owner's admin panel.</p>
+        </div>
+      </article>
+
+      <article class="card c5">
+        <div class="chat" role="img" aria-label="Example of an order alert in Telegram">
+          <p class="chat-top">Order alerts <span>bot</span></p>
+          <div class="msg">
+            <b>New order #1042</b>
+            <span>ThinkPad T480, 16 GB</span>
+            <span>₹21,500, paid by UPI</span>
+            <time>10:24</time>
           </div>
+          <div class="keys"><span>Accept</span><span>Call customer</span></div>
+          <div class="msg msg-me">Accept<time>10:25</time></div>
         </div>
-      </section>
+        <div class="card-text">
+          <p class="meta">Telegram bots</p>
+          <h3>Orders that reach your phone</h3>
+          <p>Order intake, replies and alerts in the app you already have open. This chat is an example.</p>
+        </div>
+      </article>
 
-      <a href="https://aniplay.in" target="_blank" rel="noopener" class="card span-4 work-feature reveal-up tilt-card" id="work" data-accent="violet">
-        <div class="work-top">
-          <span class="badge badge-live"><span class="badge-dot"></span> Live</span>
-          <span class="work-tag">Full-Stack + Automation</span>
+      <article class="card c4">
+        <div class="shot"><img class="pan" src="assets/work/tools-tall.webp" width="780" height="3400" alt="InsuranceIN Tools on a phone" loading="lazy"></div>
+        <div class="card-text">
+          <p class="meta">Website, live</p>
+          <h3>InsuranceIN Tools</h3>
+          <p>32 free tools for photos, money and text, with no sign-up.</p>
+          <a class="link" href="https://insurancein.in" target="_blank" rel="noopener">Visit insurancein.in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-        <h3>Aniplay</h3>
-        <p>End-to-end platform with an automated content pipeline — story production, AI-assisted
-          chapter generation, and a custom publishing workflow running in production.</p>
-        <span class="work-link">Visit aniplay.in <svg width="15" height="15"><use href="#icon-arrow"></use></svg></span>
-      </a>
+      </article>
 
-      <a href="https://techrevivesolutions.com/" target="_blank" rel="noopener" class="card span-2 work-feature work-feature-compact reveal-up tilt-card" data-accent="mint">
-        <div class="work-top">
-          <span class="badge badge-live"><span class="badge-dot"></span> Live</span>
-          <span class="work-tag">Business Website</span>
+      <article class="card c4">
+        <div class="shot shot-puff">
+          <img src="assets/work/puff-home.webp" width="540" height="948" alt="Puff Party home screen" loading="lazy">
+          <img src="assets/work/puff-play.webp" width="540" height="948" alt="Puff Party gameplay" loading="lazy">
         </div>
-        <h3>Tech Revive Solutions</h3>
-        <p>Website for a laptop & PC repair business in Bhopal — services, trust-building, and a direct WhatsApp-first contact flow.</p>
-        <span class="work-link">Visit techrevivesolutions.com <svg width="15" height="15"><use href="#icon-arrow"></use></svg></span>
-      </a>
-      <div class="card span-2 work-feature work-feature-compact reveal-up tilt-card" data-accent="violet">
-        <div class="work-top"><span class="work-tag">Telegram Bot Development</span></div>
-        <h3>Bots that actually do the job</h3>
-        <p>Order intake, automated replies, admin alerts, content pipelines — built and deployed as
-          custom Telegram bots, wired straight into your existing workflow.</p>
+        <div class="card-text">
+          <p class="meta">Android game, in testing</p>
+          <h3>Puff Party</h3>
+          <p>A merge game with 20 puffs to unlock, power-ups, daily rewards and 10 themes.</p>
+        </div>
+      </article>
+
+      <article class="card c4">
+        <div class="shot"><video src="assets/work/soul-arena.mp4" poster="assets/work/soul-arena.webp" width="640" height="1110" muted loop playsinline preload="none" aria-label="Akari, a hero from Soul Arena"></video><button class="play" type="button" aria-label="Play the clip" aria-pressed="false"><svg class="p-off" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="p-on" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+        <div class="card-text">
+          <p class="meta">Android game, in development</p>
+          <h3>Soul Arena</h3>
+          <p>Ludo with anime heroes. Friends play in one room, with voice chat while they do.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap split" id="services">
+    <div class="head-side">
+      <h2><span class="ink">What I can do for you</span></h2>
+      <p>One person does all of it. No handoffs, no account managers, and the code is yours at the end.</p>
+    </div>
+    <dl class="services">
+      <div><dt>Website design</dt><dd>Drawn for your business, not a template with your logo on it.</dd></div>
+      <div><dt>Full-stack development</dt><dd>Frontend, backend and database, built by the same person.</dd></div>
+      <div><dt>Online stores</dt><dd>Catalogue, cart, checkout and payments.</dd></div>
+      <div><dt>Automation and AI</dt><dd>Content pipelines and chat workflows that take over manual work.</dd></div>
+      <div><dt>Telegram bots</dt><dd>Orders, support and alerts inside Telegram.</dd></div>
+      <div><dt>Speed and SEO</dt><dd>Fast pages and clean markup that search engines can read.</dd></div>
+      <div><dt>Maintenance</dt><dd>Fixes, new features and uptime checks after launch.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section wrap process" id="process">
+    <div class="process-view" aria-hidden="true">
+      <div class="sheet" id="sheet" data-step="1">
+        <img class="s-bp" src="assets/work/tools.svg" width="1440" height="690" alt="" loading="lazy">
+        <img class="s-live" src="assets/work/tools.webp" width="1440" height="690" alt="" loading="lazy">
+        <i class="s-cut"></i>
+        <img class="s-phone" src="assets/work/tools-m.webp" width="390" height="520" alt="" loading="lazy">
       </div>
+      <p class="sheet-cap" id="sheetCap">Blank sheet</p>
+    </div>
+    <div>
+      <h2><span class="ink">How a project runs</span></h2>
+      <ol class="steps">
+        <li data-cap="Blank sheet" class="on"><h3>Discovery</h3><p>We work out what your business needs the site to do.</p></li>
+        <li data-cap="Blueprint"><h3>Design</h3><p>You see the layout before any production code is written.</p></li>
+        <li data-cap="Half built"><h3>Build</h3><p>I build it and send you progress as it comes together.</p></li>
+        <li data-cap="Live"><h3>Launch</h3><p>Domain, hosting and deployment are taken care of.</p></li>
+        <li data-cap="Live, and growing"><h3>Grow</h3><p>Support and new features as the business grows.</p></li>
+      </ol>
+    </div>
+  </section>
 
-      <section class="card span-4 contact-card reveal-up" id="contact" data-accent="amber">
-        <h3 class="card-label">Let's build something</h3>
-        <p class="contact-lede">Fill this in and it opens straight into WhatsApp — no inbox, no waiting on email.</p>
-        <form class="wa-form" id="waForm">
-          <div class="form-row">
-            <label>Your name<input type="text" id="fName" required placeholder="Full name" /></label>
-            <label>Business name<input type="text" id="fCompany" placeholder="Company / brand" /></label>
+  <section class="section wrap split faq" id="faq">
+    <div class="head-side">
+      <h2><span class="ink">Before you message</span></h2>
+      <p>Something else on your mind? Ask me on <a class="link" data-wa href="https://wa.me/917354095910" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <div>
+      <details open><summary>What will it cost?</summary><p>It depends on what the site has to do. Choose a budget in the form below and I'll tell you what fits inside it, before any work starts.</p></details>
+      <details><summary>I'm not technical. Is that a problem?</summary><p>No. You tell me about the business. Domain, hosting and setup are my job.</p></details>
+      <details><summary>I already have a website. Can you improve it?</summary><p>Yes. I can redesign it, make it faster, or add things like a store, payments or booking.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. You get the code at the end.</p></details>
+      <details><summary>What happens after launch?</summary><p>I can stay on for fixes, new features and uptime checks.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="cross" aria-hidden="true"><i></i><i></i><span></span></div>
+    <div class="wrap contact-in">
+      <div class="brief">
+        <h2><span class="ink">Tell me what it needs</span></h2>
+        <p class="lede">Pick the parts and watch the page fill up. Your choices open in WhatsApp, ready to send to me.</p>
+
+        <form id="waForm">
+          <fieldset>
+            <legend>What should it have?</legend>
+            <div class="chips">
+              <label><input type="checkbox" value="Online store" data-part="store" checked><span>Online store</span></label>
+              <label><input type="checkbox" value="Online payments" data-part="pay"><span>Online payments</span></label>
+              <label><input type="checkbox" value="Booking form" data-part="book"><span>Booking form</span></label>
+              <label><input type="checkbox" value="Photo gallery" data-part="gallery"><span>Photo gallery</span></label>
+              <label><input type="checkbox" value="Customer reviews" data-part="reviews"><span>Customer reviews</span></label>
+              <label><input type="checkbox" value="Map and hours" data-part="map"><span>Map and hours</span></label>
+              <label><input type="checkbox" value="WhatsApp chat" data-part="chat" checked><span>WhatsApp chat</span></label>
+              <label><input type="checkbox" value="Telegram alerts" data-part="alerts"><span>Telegram alerts</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label>Your name<input id="fName" required autocomplete="name" maxlength="80"></label>
+            <label>Business name<input id="fCompany" autocomplete="organization" maxlength="80"></label>
           </div>
-          <div class="form-row">
+          <div class="row">
             <label>Project type
               <select id="fType">
                 <option>New website</option>
                 <option>Redesign existing site</option>
-                <option>E-commerce store</option>
-                <option>Telegram Bot</option>
-                <option>Automation / AI integration</option>
+                <option>Online store</option>
+                <option>Telegram bot</option>
+                <option>Automation or AI</option>
                 <option>Something else</option>
               </select>
             </label>
-            <label>Budget range
+            <label>Budget
               <select id="fBudget">
-                <option>Under ₹5,000</option>
-                <option>₹5,000 – ₹15,000</option>
-                <option>₹15,000 – ₹40,000</option>
-                <option>₹40,000 – ₹1,00,000</option>
-                <option>₹1,00,000+</option>
                 <option>Not sure yet</option>
+                <option>Under ₹5,000</option>
+                <option>₹5,000 to ₹15,000</option>
+                <option>₹15,000 to ₹40,000</option>
+                <option>₹40,000 to ₹1,00,000</option>
+                <option>Above ₹1,00,000</option>
               </select>
             </label>
           </div>
-          <label>Project details<textarea id="fMessage" rows="3" placeholder="What are you trying to build?"></textarea></label>
-          <button type="submit" class="btn btn-primary btn-magnetic full-width">
-            <svg width="17" height="17"><use href="#icon-chat"></use></svg> Send on WhatsApp
-          </button>
+          <label>Anything else<textarea id="fMessage" rows="3" maxlength="1000"></textarea></label>
+          <button class="btn btn-paper" type="submit">Send on WhatsApp</button>
         </form>
-      </section>
+      </div>
 
-    </main>
+      <div class="draft-col" aria-hidden="true">
+        <div class="draft">
+          <div class="d-nav"><b id="dName">Your business</b><i></i><i></i><i></i></div>
+          <div class="d-hero"><div><u></u><u></u><s></s><em></em></div><div class="d-x"></div></div>
+          <div data-for="store"><small>Online store</small><div class="d-row"><div class="d-x"></div><div class="d-x"></div><div class="d-x"></div><div class="d-x"></div></div></div>
+          <div data-for="pay"><small>Payments</small><div class="d-row d-pay"><span>UPI</span><span>Card</span><span>Cash</span></div></div>
+          <div data-for="book"><small>Booking</small><div class="d-row d-days"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div data-for="gallery"><small>Gallery</small><div class="d-row d-gal"><div class="d-x"></div><div class="d-x"></div><div class="d-x"></div></div></div>
+          <div data-for="reviews"><small>Reviews</small><div class="d-row d-rev"><div><s></s><s></s></div><div><s></s><s></s></div></div></div>
+          <div data-for="map"><small>Map and hours</small><div class="d-row"><div class="d-x"></div><div><s></s><s></s><s></s></div></div></div>
+          <div class="d-float" data-for="alerts">New order on Telegram</div>
+          <div class="d-chat" data-for="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        </div>
+        <p class="draft-cap" id="draftCap"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sign wrap" aria-hidden="true"><p><span class="ink">Chandresh Yadav</span></p></div>
+<footer class="wrap foot">
+  <p>© <span id="year">2026</span> Chandresh Yadav</p>
+  <div>
+    <a href="mailto:cy8303581@gmail.com">Email</a>
+    <a href="https://github.com/Chandresh7354" target="_blank" rel="noopener">GitHub</a>
+    <a data-wa href="https://wa.me/917354095910" target="_blank" rel="noopener">WhatsApp</a>
   </div>
+</footer>
 
-  <a href="#" id="waFloat" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg width="24" height="24"><use href="#icon-chat"></use></svg>
-  </a>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg width="17" height="17" style="transform:rotate(-90deg)"><use href="#icon-arrow"></use></svg>
-  </button>
-
-  <script src="js/main.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
