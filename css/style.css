@@ -80,6 +80,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .c4 .shot { height: 340px; }
 .card-wide { display: grid; grid-template-columns: 1fr 1.9fr; }
 .card-wide .card-text { padding: 40px; align-self: center; }
+.card-flip { grid-template-columns: 1.9fr 1fr; }
+.card-flip .card-text { order: 1; }
+.card-flip .shot img:first-child { object-position: 0 top; }
 .card-wide h3 { font-size: 40px; letter-spacing: -.02em; }
 .facts { margin-top: 24px; border-top: 1px solid var(--line); }
 .facts li { padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -420,7 +423,8 @@ form .btn { justify-self: start; }
   .draft-col { order: 1; margin: 8px 0 20px; }
   fieldset ~ * { order: 2; }
   .process-view { top: 64px; z-index: 2; background: var(--paper); padding: 12px 0; }
-  .card-wide { grid-template-columns: 1fr; }
+  .card-wide, .card-flip { grid-template-columns: 1fr; }
+  .card-flip .phone { width: 172px; }
   .shot-duo { order: -1; min-height: 380px; }
   .c7, .c5, .c4:last-child { grid-column: span 12; }
   .c4 { grid-column: span 6; }
